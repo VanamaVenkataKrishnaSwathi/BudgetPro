@@ -77,3 +77,10 @@ public/uploads/
 *.key
 *.cert
 *.csr
+
+# Ignore environment and secret files
+.env
+.env.*
+*.local
+config/*.js
+config/*.json
