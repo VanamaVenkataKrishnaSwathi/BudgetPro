@@ -13,8 +13,8 @@
 ### ⚠️ CRITICAL ISSUE FOUND:
 **Your `.env.example` file was previously committed with REAL email credentials!**
 ```
-EMAIL_USER=vanamaswathi8@gmail.com
-EMAIL_PASS=yqsybosivtjqfktv
+EMAIL_USER=your-email@example.com
+EMAIL_PASS=your-app-specific-password
 ```
 **ACTION REQUIRED:** See Section 3 below to remove this from git history.
 
@@ -26,14 +26,14 @@ EMAIL_PASS=yqsybosivtjqfktv
 
 ```env
 # MongoDB Connection (SENSITIVE!)
-MONGO_URI=mongodb://username:password@hostname:27017/database
+MONGO_URI=your-mongodb-uri-here
 
 # Server Config
 PORT=5000
 NODE_ENV=development|production
 
 # Email Service (SENSITIVE!)
-EMAIL_USER=your-email@gmail.com
+EMAIL_USER=your-email@example.com
 EMAIL_PASS=your-app-specific-password  # NOT your Gmail password!
 
 # Authentication (SENSITIVE!)
@@ -204,7 +204,7 @@ Steps:
 ### ✅ MongoDB Connection:
 ```
 ✅ Best Practice:
-MONGO_URI=mongodb+srv://dbuser:password@cluster.mongodb.net/dbname?retryWrites=true&w=majority
+MONGO_URI=your-mongodb-uri-here
 
 ❌ Avoid:
 - Using admin credentials in connection string
