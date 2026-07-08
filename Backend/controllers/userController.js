@@ -3,7 +3,7 @@ import jwt from "jsonwebtoken";
 import bcrypt from "bcrypt";
 
 const generateToken = (id) => {
-  return jwt.sign({ id }, process.env.JWT_SECRET, { expiresIn: "30d" });
+  return jwt.sign({ id }, process.env.JWT_SECRET || "fallback_secret_key_for_budgetpro", { expiresIn: "30d" });
 };
 
 // @desc    Register a new user
@@ -66,8 +66,8 @@ export const updateUserProfile = async (req, res) => {
   if (user) {
     user.name = req.body.name || user.name;
     user.email = req.body.email || user.email;
-  // allow avatar updates
-  user.avatar = req.body.avatar ?? user.avatar;
+    // allow avatar updates
+    user.avatar = req.body.avatar ?? user.avatar;
     user.theme = req.body.theme || user.theme;
     user.notifications = req.body.notifications ?? user.notifications;
 

@@ -11,8 +11,8 @@ const protect = async (req, res, next) => {
     }
 
     token = authHeader.split(" ")[1];
-    const decoded = jwt.verify(token, process.env.JWT_SECRET);
-    
+    const decoded = jwt.verify(token, process.env.JWT_SECRET || "fallback_secret_key_for_budgetpro");
+
     const user = await User.findById(decoded._id).select("-password");
     if (!user) {
       return res.status(401).json({ message: "User not found" });

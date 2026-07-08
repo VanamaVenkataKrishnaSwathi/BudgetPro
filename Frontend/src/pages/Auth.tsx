@@ -5,7 +5,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from "@/components/ui/dialog";
-import { Wallet, Mail, Lock, User, ArrowRight, TrendingUp, Shield, Zap } from "lucide-react";
+import { Wallet, Mail, Lock, User, ArrowRight, TrendingUp, Shield, Zap, Eye, EyeOff } from "lucide-react";
 import { toast } from "sonner";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "@/contexts/AuthContext";
@@ -19,6 +19,9 @@ const Auth = () => {
   const [isForgotOpen, setIsForgotOpen] = useState(false);
   const [forgotEmail, setForgotEmail] = useState("");
   const [isForgotLoading, setIsForgotLoading] = useState(false);
+  const [showLoginPassword, setShowLoginPassword] = useState(false);
+  const [showSignupPassword, setShowSignupPassword] = useState(false);
+  const [showSignupConfirmPassword, setShowSignupConfirmPassword] = useState(false);
 
   useEffect(() => {
     if (user) {
@@ -209,14 +212,22 @@ const Auth = () => {
                         <Lock className="absolute left-4 top-1/2 transform -translate-y-1/2 text-[#9ca3af] dark:text-slate-400 w-5 h-5" />
                         <Input
                           id="login-password"
-                          type="password"
+                          type={showLoginPassword ? "text" : "password"}
                           placeholder="••••••••"
                           value={loginForm.password}
                           onChange={(e) => setLoginForm({ ...loginForm, password: e.target.value })}
-                          className="pl-12 h-14 bg-[#f9fafb] dark:bg-slate-900 border-[#f3f4f6] dark:border-slate-800 text-[#111827] dark:text-white rounded-2xl text-lg focus:ring-2 focus:ring-[#1a56db]"
+                          className="pl-12 pr-12 h-14 bg-[#f9fafb] dark:bg-slate-900 border-[#f3f4f6] dark:border-slate-800 text-[#111827] dark:text-white rounded-2xl text-lg focus:ring-2 focus:ring-[#1a56db]"
                           required
                           disabled={isLoading}
                         />
+                        <button
+                          type="button"
+                          onClick={() => setShowLoginPassword(!showLoginPassword)}
+                          className="absolute right-4 top-1/2 transform -translate-y-1/2 text-[#9ca3af] dark:text-slate-400 hover:text-[#111827] dark:hover:text-white focus:outline-none"
+                          tabIndex={-1}
+                        >
+                          {showLoginPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
+                        </button>
                       </div>
                     </div>
                     <Button type="submit" className="w-full h-14 bg-[#1a56db] hover:bg-[#1e429f] text-white rounded-2xl text-lg font-bold gap-2 shadow-lg shadow-blue-200" disabled={isLoading}>
@@ -276,14 +287,22 @@ const Auth = () => {
                         <Lock className="absolute left-4 top-1/2 transform -translate-y-1/2 text-[#9ca3af] dark:text-slate-400 w-5 h-5" />
                         <Input
                           id="signup-password"
-                          type="password"
+                          type={showSignupPassword ? "text" : "password"}
                           placeholder="••••••••"
                           value={signupForm.password}
                           onChange={(e) => setSignupForm({ ...signupForm, password: e.target.value })}
-                          className="pl-12 h-14 bg-[#f9fafb] dark:bg-slate-900 border-[#f3f4f6] dark:border-slate-800 text-[#111827] dark:text-white rounded-2xl text-lg focus:ring-2 focus:ring-[#1a56db]"
+                          className="pl-12 pr-12 h-14 bg-[#f9fafb] dark:bg-slate-900 border-[#f3f4f6] dark:border-slate-800 text-[#111827] dark:text-white rounded-2xl text-lg focus:ring-2 focus:ring-[#1a56db]"
                           required
                           disabled={isLoading}
                         />
+                        <button
+                          type="button"
+                          onClick={() => setShowSignupPassword(!showSignupPassword)}
+                          className="absolute right-4 top-1/2 transform -translate-y-1/2 text-[#9ca3af] dark:text-slate-400 hover:text-[#111827] dark:hover:text-white focus:outline-none"
+                          tabIndex={-1}
+                        >
+                          {showSignupPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
+                        </button>
                       </div>
                     </div>
                     <div className="space-y-2">
@@ -292,14 +311,22 @@ const Auth = () => {
                         <Lock className="absolute left-4 top-1/2 transform -translate-y-1/2 text-[#9ca3af] dark:text-slate-400 w-5 h-5" />
                         <Input
                           id="signup-confirm"
-                          type="password"
+                          type={showSignupConfirmPassword ? "text" : "password"}
                           placeholder="••••••••"
                           value={signupForm.confirmPassword}
                           onChange={(e) => setSignupForm({ ...signupForm, confirmPassword: e.target.value })}
-                          className="pl-12 h-14 bg-[#f9fafb] dark:bg-slate-900 border-[#f3f4f6] dark:border-slate-800 text-[#111827] dark:text-white rounded-2xl text-lg focus:ring-2 focus:ring-[#1a56db]"
+                          className="pl-12 pr-12 h-14 bg-[#f9fafb] dark:bg-slate-900 border-[#f3f4f6] dark:border-slate-800 text-[#111827] dark:text-white rounded-2xl text-lg focus:ring-2 focus:ring-[#1a56db]"
                           required
                           disabled={isLoading}
                         />
+                        <button
+                          type="button"
+                          onClick={() => setShowSignupConfirmPassword(!showSignupConfirmPassword)}
+                          className="absolute right-4 top-1/2 transform -translate-y-1/2 text-[#9ca3af] dark:text-slate-400 hover:text-[#111827] dark:hover:text-white focus:outline-none"
+                          tabIndex={-1}
+                        >
+                          {showSignupConfirmPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
+                        </button>
                       </div>
                     </div>
                     <Button type="submit" className="w-full h-14 bg-[#1a56db] hover:bg-[#1e429f] text-white rounded-2xl text-lg font-bold gap-2 shadow-lg shadow-blue-200" disabled={isLoading}>

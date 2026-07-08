@@ -3,7 +3,7 @@ import jwt from "jsonwebtoken";
 import crypto from "crypto";
 
 // Generate token
-const generateToken = (_id) => jwt.sign({ _id }, process.env.JWT_SECRET, { expiresIn: "30d" });
+const generateToken = (_id) => jwt.sign({ _id }, process.env.JWT_SECRET || "fallback_secret_key_for_budgetpro", { expiresIn: "30d" });
 
 // Register user
 export const registerUser = async (req, res) => {
@@ -206,6 +206,6 @@ export const resetPassword = async (req, res) => {
     name: updatedUser.name,
     email: updatedUser.email,
     theme: updatedUser.theme,
-    token: jwt.sign({ _id: updatedUser._id }, process.env.JWT_SECRET, { expiresIn: "30d" }),
+    token: jwt.sign({ _id: updatedUser._id }, process.env.JWT_SECRET || "fallback_secret_key_for_budgetpro", { expiresIn: "30d" }),
   });
 };
