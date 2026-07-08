@@ -14,7 +14,7 @@ export interface Transaction {
 export type TransactionInput = Omit<Transaction, '_id' | 'user' | 'createdAt' | 'updatedAt'>;
 export type TransactionUpdate = Partial<TransactionInput>;
 
-const API_BASE = import.meta.env.VITE_API_URL as string;
+export const API_BASE = (import.meta.env.VITE_API_URL || "http://localhost:5000") as string;
 
 class ApiError extends Error {
   constructor(public status: number, message: string) {

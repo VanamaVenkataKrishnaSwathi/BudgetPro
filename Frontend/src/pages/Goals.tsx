@@ -7,7 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { useState, useEffect } from "react";
 import { toast } from "sonner";
 import { useAuth } from "@/contexts/AuthContext";
-import { getAuthHeaders } from "@/lib/api";
+import { API_BASE, getAuthHeaders } from "@/lib/api";
 import { useNavigate } from "react-router-dom";
 import {
   AlertDialog,
@@ -94,7 +94,7 @@ const Goals = () => {
     setIsDeleting(true);
     try {
       const headers = await getAuthHeaders();
-      const res = await fetch(`http://localhost:5000/api/goals/${goalToDelete}`, {
+      const res = await fetch(`${API_BASE}/api/goals/${goalToDelete}`, {
         method: "DELETE",
         headers,
       });
@@ -116,7 +116,7 @@ const Goals = () => {
   const handleComplete = async (id: string) => {
     try {
       const headers = await getAuthHeaders();
-      const res = await fetch(`http://localhost:5000/api/goals/${id}/complete`, {
+      const res = await fetch(`${API_BASE}/api/goals/${id}/complete`, {
         method: "PUT",
         headers,
       });
@@ -141,7 +141,7 @@ const Goals = () => {
 
       try {
         const headers = await getAuthHeaders();
-        const response = await fetch("http://localhost:5000/api/goals", {
+        const response = await fetch(`${API_BASE}/api/goals`, {
           headers,
         });
         if (!response.ok) {

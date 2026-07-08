@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "@/contexts/AuthContext";
-import { getAuthHeaders } from "@/lib/api";
+import { API_BASE, getAuthHeaders } from "@/lib/api";
 import { toast } from "sonner";
 import Navbar from "@/components/Layout/Navbar";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -27,7 +27,7 @@ const AddGoal = () => {
 
     try {
       const headers = await getAuthHeaders();
-      const response = await fetch("http://localhost:5000/api/goals", {
+      const response = await fetch(`${API_BASE}/api/goals`, {
         method: "POST",
         headers: {
           ...headers,
