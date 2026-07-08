@@ -9,10 +9,12 @@ const generateToken = (_id) => jwt.sign({ _id }, process.env.JWT_SECRET, { expir
 export const registerUser = async (req, res) => {
   const { name, email, password } = req.body;
   try {
-    const userExists = await User.findOne({ email });
+    if (!email) return res.status(400).json({ message: "Email is required" });
+    const normalizedEmail = email.toLowerCase();
+    const userExists = await User.findOne({ email: normalizedEmail });
     if (userExists) return res.status(400).json({ message: "User already exists" });
 
-    const user = await User.create({ name, email, password });
+    const user = await User.create({ name, email: normalizedEmail, password });
     res.status(201).json({
       _id: user._id,
       name: user.name,
@@ -29,7 +31,8 @@ export const registerUser = async (req, res) => {
 // Login user
 export const loginUser = async (req, res) => {
   const { email, password } = req.body;
-  const user = await User.findOne({ email: { $regex: new RegExp(`^${email}$`, "i") } });
+  if (!email) return res.status(400).json({ message: "Email is required" });
+  const user = await User.findOne({ email: email.toLowerCase() });
 
   if (user && (await user.matchPassword(password))) {
     res.json({
@@ -112,8 +115,8 @@ export const forgotPassword = async (req, res) => {
     const { email } = req.body;
     if (!email) return res.status(400).json({ message: "Email is required" });
 
-    // Case-insensitive lookup
-    const user = await User.findOne({ email: { $regex: new RegExp(`^${email}$`, "i") } });
+    // Case-insensitive lookup (using lowercase email)
+    const user = await User.findOne({ email: email.toLowerCase() });
 
     // Always return success to avoid account enumeration
     if (!user) {

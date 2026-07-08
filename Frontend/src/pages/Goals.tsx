@@ -2,7 +2,7 @@ import Navbar from "@/components/Layout/Navbar";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
-import { Plus, Target, TrendingUp, AlertCircle, Trash2 } from "lucide-react";
+import { Plus, Target, TrendingUp, AlertCircle, Trash2, CheckCircle } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { useState, useEffect } from "react";
 import { toast } from "sonner";
@@ -28,13 +28,15 @@ interface Goal {
   targetDate: string;
   category: string;
   user: string;
+  status?: string;
   createdAt?: string;
   updatedAt?: string;
 }
 
-type GoalStatus = 'on-track' | 'at-risk' | 'exceeded';
+type GoalStatus = 'on-track' | 'at-risk' | 'exceeded' | 'completed';
 
 const getGoalStatus = (goal: Goal): GoalStatus => {
+  if (goal.status === 'completed') return 'completed';
   const progress = (goal.currentAmount / goal.targetAmount) * 100;
   const today = new Date();
   const deadline = new Date(goal.targetDate);
@@ -48,6 +50,8 @@ const getGoalStatus = (goal: Goal): GoalStatus => {
 
 const getStatusColor = (status: GoalStatus): string => {
   switch (status) {
+    case 'completed':
+      return 'bg-emerald-600 text-white dark:bg-emerald-700';
     case 'exceeded':
       return 'bg-success text-success-foreground';
     case 'at-risk':
@@ -59,6 +63,8 @@ const getStatusColor = (status: GoalStatus): string => {
 
 const getStatusIcon = (status: GoalStatus) => {
   switch (status) {
+    case 'completed':
+      return <CheckCircle className="w-4 h-4" />;
     case 'exceeded':
       return <TrendingUp className="w-4 h-4" />;
     case 'at-risk':
@@ -104,6 +110,25 @@ const Goals = () => {
       toast.error(err.message || "Failed to delete goal");
     } finally {
       setIsDeleting(false);
+    }
+  };
+
+  const handleComplete = async (id: string) => {
+    try {
+      const headers = await getAuthHeaders();
+      const res = await fetch(`http://localhost:5000/api/goals/${id}/complete`, {
+        method: "PUT",
+        headers,
+      });
+      if (!res.ok) {
+        const err = await res.json().catch(() => ({ message: 'Failed to complete goal' }));
+        throw new Error(err.message || 'Failed to complete goal');
+      }
+      const updated = await res.json();
+      setGoals((prev) => prev.map((g) => g._id === id ? updated : g));
+      toast.success("Goal marked as completed successfully!");
+    } catch (err: any) {
+      toast.error(err.message || "Failed to complete goal");
     }
   };
 
@@ -180,10 +205,20 @@ const Goals = () => {
                 <Card key={goal._id} className="hover:shadow-lg transition-shadow">
                   <CardHeader className="flex flex-row items-center justify-between">
                     <CardTitle className="text-xl">{goal.title}</CardTitle>
-                    <div className="flex items-center gap-3">
+                    <div className="flex items-center gap-3 flex-wrap">
+                      {status !== 'completed' && (
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          className="bg-emerald-600 hover:bg-emerald-700 text-white border-none font-semibold text-xs rounded-md py-1 px-3 h-8 shadow-md transition-all duration-200"
+                          onClick={() => handleComplete(goal._id)}
+                        >
+                          Complete Goal
+                        </Button>
+                      )}
                       <Badge className={getStatusColor(status)}>
                         {getStatusIcon(status)}
-                        <span className="ml-2">{status}</span>
+                        <span className="ml-2 capitalize">{status}</span>
                       </Badge>
                       <Button
                         variant="ghost"

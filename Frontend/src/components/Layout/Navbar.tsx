@@ -71,7 +71,7 @@ const Navbar = () => {
                     <Avatar className="w-8 h-8">
                       <AvatarImage src={user.avatar} alt={user.name} />
                       <AvatarFallback className="bg-gradient-primary text-primary-foreground text-sm">
-                        {user.name.split(' ').map(n => n[0]).join('')}
+                        {user.name ? user.name.trim().split(/\s+/).map(n => n ? n[0] : "").join("").toUpperCase() : ""}
                       </AvatarFallback>
                     </Avatar>
                     <span className="hidden lg:inline">{user.name}</span>

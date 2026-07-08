@@ -8,12 +8,16 @@ import reportRoutes from "./routes/reportRoutes.js";
 import goalRoutes from "./routes/goalRoutes.js";
 import dashboardRoutes from "./routes/dashboardRoutes.js";
 import categoriesRoutes from "./routes/categories.js";
+import { initGoalReminderScheduler } from "./services/goalReminderService.js";
 
 const app = express();
 const PORT = process.env.PORT || 5000;
 
 // ✅ Connect to MongoDB
 connectDB();
+
+// ✅ Goal Reminders
+initGoalReminderScheduler();
 
 // ✅ Middleware
 app.use(cors());

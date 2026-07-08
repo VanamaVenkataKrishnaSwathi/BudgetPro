@@ -26,13 +26,17 @@ const goalSchema = new mongoose.Schema(
     },
     status: {
       type: String,
-      enum: ["on-track", "at-risk", "exceeded"],
+      enum: ["on-track", "at-risk", "exceeded", "completed"],
       default: "on-track",
     },
     category: {
       type: String,
       enum: ["Savings", "Budget", "Investment", "Other"],
       default: "Other",
+    },
+    reminderSent: {
+      type: Boolean,
+      default: false,
     },
   },
   { timestamps: true }

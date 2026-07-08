@@ -4,15 +4,15 @@ import bcrypt from "bcrypt";
 const userSchema = mongoose.Schema(
   {
     name: { type: String, required: true },
-    email: { type: String, required: true, unique: true },
+    email: { type: String, required: true, unique: true, lowercase: true },
     password: { type: String, required: true },
     theme: { type: String, enum: ["light", "dark"], default: "light" },
     notifications: { type: Boolean, default: true },
-  // Optional avatar stored as data URL or remote URL
-  avatar: { type: String },
-  // Password reset fields
-  resetPasswordToken: { type: String },
-  resetPasswordExpires: { type: Date },
+    // Optional avatar stored as data URL or remote URL
+    avatar: { type: String },
+    // Password reset fields
+    resetPasswordToken: { type: String },
+    resetPasswordExpires: { type: Date },
   },
   { timestamps: true }
 );

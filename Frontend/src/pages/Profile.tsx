@@ -128,7 +128,7 @@ const Profile = () => {
                   <AvatarImage src={photoPreview} />
                 ) : (
                   <AvatarFallback className="bg-gradient-primary text-primary-foreground text-2xl">
-                    {profile.name ? profile.name.split(" ").map(n => n[0]).join("") : ""}
+                    {profile.name ? profile.name.trim().split(/\s+/).map(n => n ? n[0] : "").join("").toUpperCase() : ""}
                   </AvatarFallback>
                 )}
               </Avatar>

@@ -38,8 +38,8 @@ const Auth = () => {
       await login(loginForm.email, loginForm.password);
       toast.success("Welcome back!");
       navigate("/dashboard");
-    } catch (error) {
-      toast.error("Login failed. Please try again.");
+    } catch (error: any) {
+      toast.error(error.message || "Login failed. Please try again.");
     } finally {
       setIsLoading(false);
     }
@@ -65,8 +65,8 @@ const Auth = () => {
       await signup(signupForm.name, signupForm.email, signupForm.password);
       toast.success("Account created successfully!");
       navigate("/dashboard");
-    } catch (error) {
-      toast.error("Signup failed. Please try again.");
+    } catch (error: any) {
+      toast.error(error.message || "Signup failed. Please try again.");
     } finally {
       setIsLoading(false);
     }
@@ -129,14 +129,14 @@ const Auth = () => {
               </span>
             </div>
 
-            <h1 className="text-5xl font-extrabold tracking-tight text-[#111827]">
+            <h1 className="text-5xl font-extrabold tracking-tight text-[#111827] dark:text-white">
               Take Control of Your
-              <span className="block text-[#1a56db] mt-2">
+              <span className="block text-[#1a56db] dark:text-blue-500 mt-2">
                 Financial Future
               </span>
             </h1>
 
-            <p className="text-xl text-[#6b7280] leading-relaxed max-w-md">
+            <p className="text-xl text-[#6b7280] dark:text-slate-300 leading-relaxed max-w-md">
               Track expenses, set goals, and achieve financial freedom with our powerful budgeting tools.
             </p>
           </div>
@@ -147,15 +147,15 @@ const Auth = () => {
               return (
                 <div
                   key={index}
-                  className="flex items-center gap-4 p-5 rounded-2xl bg-white/50 border border-[#f3f4f6] shadow-sm hover:shadow-md transition-all duration-300 animate-fade-in"
+                  className="flex items-center gap-4 p-5 rounded-2xl bg-white/50 dark:bg-slate-900/50 border border-[#f3f4f6] dark:border-slate-800 shadow-sm hover:shadow-md transition-all duration-300 animate-fade-in"
                   style={{ animationDelay: `${index * 0.1}s` }}
                 >
                   <div className="bg-[#1a56db] p-2.5 rounded-lg shadow-blue-200">
                     <Icon className="w-6 h-6 text-white" />
                   </div>
                   <div>
-                    <h3 className="font-bold text-[#111827] text-lg">{feature.title}</h3>
-                    <p className="text-[#6b7280]">{feature.description}</p>
+                    <h3 className="font-bold text-[#111827] dark:text-white text-lg">{feature.title}</h3>
+                    <p className="text-[#6b7280] dark:text-slate-300">{feature.description}</p>
                   </div>
                 </div>
               );
@@ -173,47 +173,47 @@ const Auth = () => {
             </span>
           </div>
 
-          <Card className="shadow-2xl border-none ring-1 ring-black/5 rounded-3xl overflow-hidden">
+          <Card className="shadow-2xl border-none ring-1 ring-black/5 rounded-3xl overflow-hidden bg-card text-card-foreground">
             <CardHeader className="space-y-2 pb-6">
-              <CardTitle className="text-3xl font-extrabold text-[#111827]">Welcome!</CardTitle>
-              <CardDescription className="text-[#6b7280]">Sign in to your account or create a new one</CardDescription>
+              <CardTitle className="text-3xl font-extrabold text-[#111827] dark:text-white">Welcome!</CardTitle>
+              <CardDescription className="text-[#6b7280] dark:text-slate-400">Sign in to your account or create a new one</CardDescription>
             </CardHeader>
             <CardContent>
               <Tabs defaultValue="login" className="w-full">
-                <TabsList className="grid w-full grid-cols-2 mb-8 bg-[#f3f4f6] rounded-2xl p-1.5 h-14">
-                  <TabsTrigger value="login" className="rounded-xl data-[state=active]:bg-white data-[state=active]:shadow-sm text-lg font-semibold">Login</TabsTrigger>
-                  <TabsTrigger value="signup" className="rounded-xl data-[state=active]:bg-white data-[state=active]:shadow-sm text-lg font-semibold">Sign Up</TabsTrigger>
+                <TabsList className="grid w-full grid-cols-2 mb-8 bg-[#f3f4f6] dark:bg-slate-800 rounded-2xl p-1.5 h-14">
+                  <TabsTrigger value="login" className="rounded-xl data-[state=active]:bg-white dark:data-[state=active]:bg-slate-900 data-[state=active]:shadow-sm text-lg font-semibold text-[#6b7280] dark:text-slate-400 data-[state=active]:text-[#111827] dark:data-[state=active]:text-white">Login</TabsTrigger>
+                  <TabsTrigger value="signup" className="rounded-xl data-[state=active]:bg-white dark:data-[state=active]:bg-slate-900 data-[state=active]:shadow-sm text-lg font-semibold text-[#6b7280] dark:text-slate-400 data-[state=active]:text-[#111827] dark:data-[state=active]:text-white">Sign Up</TabsTrigger>
                 </TabsList>
 
                 <TabsContent value="login">
                   <form onSubmit={handleLogin} className="space-y-6">
                     <div className="space-y-2">
-                      <Label htmlFor="login-email" className="font-bold text-[#111827]">Email</Label>
+                      <Label htmlFor="login-email" className="font-bold text-[#111827] dark:text-slate-200">Email</Label>
                       <div className="relative">
-                        <Mail className="absolute left-4 top-1/2 transform -translate-y-1/2 text-[#9ca3af] w-5 h-5" />
+                        <Mail className="absolute left-4 top-1/2 transform -translate-y-1/2 text-[#9ca3af] dark:text-slate-400 w-5 h-5" />
                         <Input
                           id="login-email"
                           type="email"
                           placeholder="you@example.com"
                           value={loginForm.email}
                           onChange={(e) => setLoginForm({ ...loginForm, email: e.target.value })}
-                          className="pl-12 h-14 bg-[#f9fafb] border-[#f3f4f6] rounded-2xl text-lg focus:ring-2 focus:ring-[#1a56db]"
+                          className="pl-12 h-14 bg-[#f9fafb] dark:bg-slate-900 border-[#f3f4f6] dark:border-slate-800 text-[#111827] dark:text-white rounded-2xl text-lg focus:ring-2 focus:ring-[#1a56db]"
                           required
                           disabled={isLoading}
                         />
                       </div>
                     </div>
                     <div className="space-y-2">
-                      <Label htmlFor="login-password" className="font-bold text-[#111827]">Password</Label>
+                      <Label htmlFor="login-password" className="font-bold text-[#111827] dark:text-slate-200">Password</Label>
                       <div className="relative">
-                        <Lock className="absolute left-4 top-1/2 transform -translate-y-1/2 text-[#9ca3af] w-5 h-5" />
+                        <Lock className="absolute left-4 top-1/2 transform -translate-y-1/2 text-[#9ca3af] dark:text-slate-400 w-5 h-5" />
                         <Input
                           id="login-password"
                           type="password"
                           placeholder="••••••••"
                           value={loginForm.password}
                           onChange={(e) => setLoginForm({ ...loginForm, password: e.target.value })}
-                          className="pl-12 h-14 bg-[#f9fafb] border-[#f3f4f6] rounded-2xl text-lg focus:ring-2 focus:ring-[#1a56db]"
+                          className="pl-12 h-14 bg-[#f9fafb] dark:bg-slate-900 border-[#f3f4f6] dark:border-slate-800 text-[#111827] dark:text-white rounded-2xl text-lg focus:ring-2 focus:ring-[#1a56db]"
                           required
                           disabled={isLoading}
                         />
@@ -227,7 +227,7 @@ const Auth = () => {
                       <Button
                         type="button"
                         variant="link"
-                        className="text-[#1a56db] font-bold text-lg hover:underline"
+                        className="text-[#1a56db] dark:text-blue-400 font-bold text-lg hover:underline"
                         onClick={() => setIsForgotOpen(true)}
                       >
                         Forgot Password?
@@ -239,64 +239,64 @@ const Auth = () => {
                 <TabsContent value="signup">
                   <form onSubmit={handleSignup} className="space-y-6">
                     <div className="space-y-2">
-                      <Label htmlFor="signup-name" className="font-bold text-[#111827]">Full Name</Label>
+                      <Label htmlFor="signup-name" className="font-bold text-[#111827] dark:text-slate-200">Full Name</Label>
                       <div className="relative">
-                        <User className="absolute left-4 top-1/2 transform -translate-y-1/2 text-[#9ca3af] w-5 h-5" />
+                        <User className="absolute left-4 top-1/2 transform -translate-y-1/2 text-[#9ca3af] dark:text-slate-400 w-5 h-5" />
                         <Input
                           id="signup-name"
                           type="text"
                           placeholder="John Doe"
                           value={signupForm.name}
                           onChange={(e) => setSignupForm({ ...signupForm, name: e.target.value })}
-                          className="pl-12 h-14 bg-[#f9fafb] border-[#f3f4f6] rounded-2xl text-lg focus:ring-2 focus:ring-[#1a56db]"
+                          className="pl-12 h-14 bg-[#f9fafb] dark:bg-slate-900 border-[#f3f4f6] dark:border-slate-800 text-[#111827] dark:text-white rounded-2xl text-lg focus:ring-2 focus:ring-[#1a56db]"
                           required
                           disabled={isLoading}
                         />
                       </div>
                     </div>
                     <div className="space-y-2">
-                      <Label htmlFor="signup-email" className="font-bold text-[#111827]">Email</Label>
+                      <Label htmlFor="signup-email" className="font-bold text-[#111827] dark:text-slate-200">Email</Label>
                       <div className="relative">
-                        <Mail className="absolute left-4 top-1/2 transform -translate-y-1/2 text-[#9ca3af] w-5 h-5" />
+                        <Mail className="absolute left-4 top-1/2 transform -translate-y-1/2 text-[#9ca3af] dark:text-slate-400 w-5 h-5" />
                         <Input
                           id="signup-email"
                           type="email"
                           placeholder="you@example.com"
                           value={signupForm.email}
                           onChange={(e) => setSignupForm({ ...signupForm, email: e.target.value })}
-                          className="pl-12 h-14 bg-[#f9fafb] border-[#f3f4f6] rounded-2xl text-lg focus:ring-2 focus:ring-[#1a56db]"
+                          className="pl-12 h-14 bg-[#f9fafb] dark:bg-slate-900 border-[#f3f4f6] dark:border-slate-800 text-[#111827] dark:text-white rounded-2xl text-lg focus:ring-2 focus:ring-[#1a56db]"
                           required
                           disabled={isLoading}
                         />
                       </div>
                     </div>
                     <div className="space-y-2">
-                      <Label htmlFor="signup-password" className="font-bold text-[#111827]">Password</Label>
+                      <Label htmlFor="signup-password" className="font-bold text-[#111827] dark:text-slate-200">Password</Label>
                       <div className="relative">
-                        <Lock className="absolute left-4 top-1/2 transform -translate-y-1/2 text-[#9ca3af] w-5 h-5" />
+                        <Lock className="absolute left-4 top-1/2 transform -translate-y-1/2 text-[#9ca3af] dark:text-slate-400 w-5 h-5" />
                         <Input
                           id="signup-password"
                           type="password"
                           placeholder="••••••••"
                           value={signupForm.password}
                           onChange={(e) => setSignupForm({ ...signupForm, password: e.target.value })}
-                          className="pl-12 h-14 bg-[#f9fafb] border-[#f3f4f6] rounded-2xl text-lg focus:ring-2 focus:ring-[#1a56db]"
+                          className="pl-12 h-14 bg-[#f9fafb] dark:bg-slate-900 border-[#f3f4f6] dark:border-slate-800 text-[#111827] dark:text-white rounded-2xl text-lg focus:ring-2 focus:ring-[#1a56db]"
                           required
                           disabled={isLoading}
                         />
                       </div>
                     </div>
                     <div className="space-y-2">
-                      <Label htmlFor="signup-confirm" className="font-bold text-[#111827]">Confirm Password</Label>
+                      <Label htmlFor="signup-confirm" className="font-bold text-[#111827] dark:text-slate-200">Confirm Password</Label>
                       <div className="relative">
-                        <Lock className="absolute left-4 top-1/2 transform -translate-y-1/2 text-[#9ca3af] w-5 h-5" />
+                        <Lock className="absolute left-4 top-1/2 transform -translate-y-1/2 text-[#9ca3af] dark:text-slate-400 w-5 h-5" />
                         <Input
                           id="signup-confirm"
                           type="password"
                           placeholder="••••••••"
                           value={signupForm.confirmPassword}
                           onChange={(e) => setSignupForm({ ...signupForm, confirmPassword: e.target.value })}
-                          className="pl-12 h-14 bg-[#f9fafb] border-[#f3f4f6] rounded-2xl text-lg focus:ring-2 focus:ring-[#1a56db]"
+                          className="pl-12 h-14 bg-[#f9fafb] dark:bg-slate-900 border-[#f3f4f6] dark:border-slate-800 text-[#111827] dark:text-white rounded-2xl text-lg focus:ring-2 focus:ring-[#1a56db]"
                           required
                           disabled={isLoading}
                         />
